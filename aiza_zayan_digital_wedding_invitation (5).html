@@ -1,0 +1,1671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Aiza &amp; Zayan — Wedding Invitation</title>
+
+    <!-- Open Graph / Social Media Preview Card (Replace your-wedding.vercel.app with your live Vercel URL) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://your-wedding.vercel.app/" />
+    <meta property="og:title" content="Aiza &amp; Zayan — Wedding Invitation" />
+    <meta property="og:description" content="A letter, sealed with love. You are cordially invited to celebrate our wedding festivities." />
+    <meta property="og:image" content="https://your-wedding.vercel.app/preview-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Aiza &amp; Zayan — Wedding Invitation" />
+    <meta name="twitter:description" content="A letter, sealed with love. Tap to break the wax seal and view your invitation." />
+    <meta name="twitter:image" content="https://your-wedding.vercel.app/preview-card.png" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond, Cinzel & Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        :root {
+            --bg-dark: #151412;
+            --bg-cream: #f4ece0;
+            --card-parchment: #f3ece1;
+            --gold-primary: #cbb279;
+            --gold-bright: #e2c98d;
+            --gold-dark: #9c824a;
+            --text-dark: #2c241b;
+            --text-muted-gold: #b8a57a;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0b0a09;
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .font-serif-luxury {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .font-cinzel {
+            font-family: 'Cinzel', serif;
+        }
+
+        /* Mobile App Container */
+        #app-frame {
+            position: relative;
+            width: 100%;
+            max-width: 430px;
+            height: 100dvh;
+            max-height: 932px;
+            background-color: var(--bg-dark);
+            overflow: hidden;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(203, 178, 121, 0.15);
+        }
+
+        @media (min-width: 500px) {
+            #app-frame {
+                height: 92vh;
+                border-radius: 36px;
+                border: 6px solid #22201d;
+            }
+        }
+
+        /* =========================================
+           ENVELOPE COVER SCREEN
+        ========================================= */
+        #envelope-screen {
+            position: absolute;
+            inset: 0;
+            z-index: 50;
+            background: radial-gradient(circle at 50% 45%, #faf5ec 0%, #ede3d3 65%, #e2d5c1 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            transition: opacity 1.1s cubic-bezier(0.4, 0, 0.2, 1), transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+        }
+
+        #envelope-screen.opened {
+            opacity: 0;
+            transform: scale(1.08);
+            pointer-events: none;
+        }
+
+        /* Envelope Geometric Flap Lines */
+        .envelope-flaps {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .flap-top {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 53%;
+            background: linear-gradient(180deg, rgba(255,255,255,0.45) 0%, rgba(235, 223, 204, 0.65) 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            filter: drop-shadow(0 6px 12px rgba(92, 74, 46, 0.12));
+            transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-origin: top center;
+        }
+
+        #envelope-screen.breaking .flap-top {
+            transform: rotateX(160deg);
+        }
+
+        .flap-left {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(226, 213, 192, 0.4) 0%, rgba(244, 236, 224, 0.1) 100%);
+            clip-path: polygon(0 0, 50% 50%, 0 100%);
+        }
+
+        .flap-right {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(270deg, rgba(226, 213, 192, 0.4) 0%, rgba(244, 236, 224, 0.1) 100%);
+            clip-path: polygon(100% 0, 50% 50%, 100% 100%);
+        }
+
+        .flap-bottom {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 52%;
+            background: linear-gradient(0deg, rgba(232, 220, 200, 0.75) 0%, rgba(247, 240, 229, 0.9) 100%);
+            clip-path: polygon(0 100%, 50% 0, 100% 100%);
+            box-shadow: 0 -4px 15px rgba(92, 74, 46, 0.08);
+        }
+
+        /* Realistic Gold Wax Seal */
+        .wax-seal-btn {
+            position: relative;
+            z-index: 10;
+            width: 104px;
+            height: 104px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 32% 30%, #f1dfae 0%, #d4ba7a 42%, #b59753 80%, #997c3c 100%);
+            box-shadow:
+                0 12px 24px rgba(72, 56, 30, 0.28),
+                0 4px 8px rgba(72, 56, 30, 0.2),
+                inset 0 2px 4px rgba(255, 250, 235, 0.8),
+                inset 0 -3px 6px rgba(107, 84, 38, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+            border: none;
+            outline: none;
+        }
+
+        .wax-seal-btn:hover {
+            transform: scale(1.06);
+            box-shadow:
+                0 16px 30px rgba(72, 56, 30, 0.34),
+                0 0 22px rgba(212, 186, 122, 0.5),
+                inset 0 2px 5px rgba(255, 250, 235, 0.9);
+        }
+
+        .wax-seal-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Inner stamped ring of wax seal */
+        .wax-seal-inner {
+            width: 82px;
+            height: 82px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(122, 96, 44, 0.45);
+            box-shadow:
+                inset 0 2px 5px rgba(94, 72, 30, 0.35),
+                0 1px 1px rgba(255, 252, 240, 0.55);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 12px 24px rgba(72, 56, 30, 0.28), 0 0 0 0 rgba(212, 186, 122, 0.45); }
+            50% { box-shadow: 0 12px 28px rgba(72, 56, 30, 0.32), 0 0 0 14px rgba(212, 186, 122, 0); }
+        }
+
+        .seal-pulse {
+            animation: pulseGlow 2.6s infinite ease-in-out;
+        }
+
+        /* =========================================
+           MAIN INVITATION STAGE & BACKGROUND
+        ========================================= */
+        #main-stage {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at 50% 15%, #26231e 0%, #171614 55%, #100f0e 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+            opacity: 0;
+            transition: opacity 1.1s ease 0.25s;
+        }
+
+        #main-stage.visible {
+            opacity: 1;
+        }
+
+        /* Subtle Damask / Arch Watermark Background */
+        .ornate-bg-arch {
+            position: absolute;
+            top: 4%;
+            left: 5%;
+            right: 5%;
+            bottom: 8%;
+            border-top-left-radius: 220px;
+            border-top-right-radius: 220px;
+            border: 1px solid rgba(203, 178, 121, 0.12);
+            background: radial-gradient(circle at 50% 25%, rgba(203, 178, 121, 0.06) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .ornate-bg-arch::before {
+            content: '';
+            position: absolute;
+            inset: 8px;
+            border-top-left-radius: 212px;
+            border-top-right-radius: 212px;
+            border: 1px dashed rgba(203, 178, 121, 0.09);
+        }
+
+        /* Hanging Chandelier Sway & Warm Shimmer */
+        @keyframes chandelierSway {
+            0%, 100% { transform: rotate(-1.2deg); }
+            50% { transform: rotate(1.2deg); }
+        }
+
+        @keyframes crystalTwinkle {
+            0%, 100% { opacity: 0.55; transform: scale(0.95); }
+            50% { opacity: 1; transform: scale(1.15); }
+        }
+
+        .chandelier-wrapper {
+            position: relative;
+            z-index: 15;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            transform-origin: top center;
+            animation: chandelierSway 7s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .chandelier-glow {
+            position: absolute;
+            top: -10px;
+            width: 240px;
+            height: 150px;
+            background: radial-gradient(circle, rgba(255, 223, 150, 0.28) 0%, rgba(203, 178, 121, 0.08) 45%, transparent 75%);
+            pointer-events: none;
+        }
+
+        .twinkle-dot {
+            animation: crystalTwinkle 2.4s infinite ease-in-out;
+        }
+
+        /* Bottom Floral Arrangements */
+        .floral-corner-left {
+            position: absolute;
+            bottom: 44px;
+            left: -18px;
+            width: 175px;
+            height: 175px;
+            z-index: 12;
+            pointer-events: none;
+            filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.65));
+        }
+
+        .floral-corner-right {
+            position: absolute;
+            bottom: 44px;
+            right: -18px;
+            width: 175px;
+            height: 175px;
+            z-index: 12;
+            pointer-events: none;
+            transform: scaleX(-1);
+            filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.65));
+        }
+
+        /* =========================================
+           SLIDES & CARD TRANSITIONS (Smooth & Luxurious)
+        ========================================= */
+        .slides-viewport {
+            position: relative;
+            flex: 1;
+            width: 100%;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 20px;
+            touch-action: pan-y;
+            cursor: grab;
+        }
+
+        .slides-viewport:active {
+            cursor: grabbing;
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            padding: 8px 22px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(22px) scale(0.96);
+            pointer-events: none;
+            transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1), transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+
+        /* Arch Cream Cards for Mehndi, Barat, Walima */
+        .event-arch-card {
+            position: relative;
+            width: 100%;
+            max-width: 332px;
+            background: linear-gradient(180deg, #f7f1e7 0%, #efe6d7 100%);
+            border-top-left-radius: 170px;
+            border-top-right-radius: 170px;
+            border-bottom-left-radius: 26px;
+            border-bottom-right-radius: 26px;
+            padding: 34px 22px 30px;
+            box-shadow:
+                0 22px 50px rgba(0, 0, 0, 0.65),
+                inset 0 0 0 1px rgba(182, 152, 92, 0.35);
+            color: var(--text-dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0;
+            transform: translateY(34px) scale(0.93);
+            transition: opacity 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.12s, transform 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+        }
+
+        .slide.active .event-arch-card {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Scratch / Tap Reveal Cards (Slide 2) */
+        .reveal-card-container {
+            position: relative;
+            width: 100%;
+            max-width: 325px;
+            height: 92px;
+            border-radius: 12px;
+            background: linear-gradient(180deg, #f8f3eb 0%, #efe6d8 100%);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 1px solid rgba(203, 178, 121, 0.45);
+        }
+
+        .scratch-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 5;
+            touch-action: none;
+            transition: opacity 0.6s ease;
+        }
+
+        .scratch-canvas.revealed {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Pill Action Buttons */
+        .pill-btn-outline {
+            padding: 9px 18px;
+            border-radius: 9999px;
+            border: 1px solid rgba(156, 130, 74, 0.55);
+            background: rgba(255, 255, 255, 0.35);
+            color: #4a3f30;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.03em;
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+
+        .pill-btn-outline:hover {
+            background: rgba(203, 178, 121, 0.22);
+            border-color: #9c824a;
+        }
+
+        .pill-btn-dark {
+            padding: 9px 18px;
+            border-radius: 9999px;
+            border: 1px solid rgba(203, 178, 121, 0.35);
+            background: rgba(34, 31, 27, 0.85);
+            color: #e5dccb;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.03em;
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+
+        .pill-btn-dark:hover:not(:disabled) {
+            background: rgba(203, 178, 121, 0.25);
+            border-color: #cbb279;
+        }
+
+        .pill-btn-dark:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        /* Bottom Navigation Bar */
+        .bottom-nav-bar {
+            position: relative;
+            z-index: 30;
+            width: 100%;
+            height: 54px;
+            background: #f5efe6;
+            border-top: 1px solid rgba(182, 152, 92, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            color: #4a3f30;
+        }
+
+        .nav-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 999px;
+            background: rgba(156, 130, 74, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-dot.active {
+            width: 18px;
+            background: #9c824a;
+        }
+
+        /* Toast Notification */
+        #toast-msg {
+            position: absolute;
+            top: 86px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-16px);
+            z-index: 60;
+            background: rgba(28, 25, 21, 0.95);
+            color: #f3e8d2;
+            border: 1px solid rgba(203, 178, 121, 0.5);
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            letter-spacing: 0.03em;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.35s ease;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+        }
+
+        #toast-msg.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* =========================================
+           ADMIN LINK GENERATOR PANEL (#admin / @admin)
+        ========================================= */
+        #admin-modal {
+            position: absolute;
+            inset: 0;
+            z-index: 80;
+            background: rgba(15, 14, 12, 0.96);
+            backdrop-filter: blur(10px);
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            padding: 28px 24px;
+            color: #f4ead7;
+        }
+
+        #admin-modal.open {
+            display: flex;
+        }
+    </style>
+</head>
+<body>
+
+<div id="app-frame">
+    <!-- Toast Notification -->
+    <div id="toast-msg">Saved to your calendar!</div>
+
+    <!-- =====================================================
+         ADMIN PANEL (Triggered by #admin or @admin in URL)
+    ====================================================== -->
+    <div id="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-title">
+        <div class="w-full max-w-[350px] mx-auto bg-[#1e1c18] border border-[#cbb279]/35 rounded-2xl p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <p class="text-[9px] tracking-[0.24em] uppercase text-[#cbb279] font-medium">
+                        HOST CONSOLE
+                    </p>
+                    <h2 id="admin-title" class="font-serif-luxury text-[26px] text-[#f4ead7] leading-tight">
+                        Guest Link Generator
+                    </h2>
+                </div>
+                <button id="close-admin-btn" class="w-8 h-8 rounded-full border border-[#cbb279]/30 text-[#cbb279] hover:bg-[#cbb279]/15 flex items-center justify-center text-sm cursor-pointer" aria-label="Close Admin Panel">
+                    &times;
+                </button>
+            </div>
+
+            <p class="text-[12px] text-[#bfb39d] leading-relaxed mb-4">
+                Enter a guest name (optional) and select which events to include in their invitation link.
+            </p>
+
+            <label for="admin-guest-input" class="block text-[10px] tracking-[0.18em] uppercase text-[#cbb279] mb-1.5">
+                Guest Name <span class="text-[#8a7d68] normal-case tracking-normal">(Optional)</span>
+            </label>
+            <input
+                type="text"
+                id="admin-guest-input"
+                placeholder="e.g., Mr. Ali (or leave blank)"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#141310] border border-[#cbb279]/40 text-[#f4ead7] placeholder-[#6e6556] text-[13.5px] focus:outline-none focus:border-[#e2c98d] mb-4"
+            />
+
+            <!-- Event Selection Checkboxes -->
+            <label class="block text-[10px] tracking-[0.18em] uppercase text-[#cbb279] mb-2">
+                Included Events
+            </label>
+            <div class="grid grid-cols-3 gap-2 mb-4">
+                <label class="flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl bg-[#141310] border border-[#cbb279]/35 text-[12px] text-[#f4ead7] cursor-pointer hover:border-[#e2c98d] transition">
+                    <input type="checkbox" class="admin-event-cb accent-[#cbb279] w-3.5 h-3.5 cursor-pointer" value="mehndi" checked />
+                    <span>Mehndi</span>
+                </label>
+                <label class="flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl bg-[#141310] border border-[#cbb279]/35 text-[12px] text-[#f4ead7] cursor-pointer hover:border-[#e2c98d] transition">
+                    <input type="checkbox" class="admin-event-cb accent-[#cbb279] w-3.5 h-3.5 cursor-pointer" value="barat" checked />
+                    <span>Barat</span>
+                </label>
+                <label class="flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl bg-[#141310] border border-[#cbb279]/35 text-[12px] text-[#f4ead7] cursor-pointer hover:border-[#e2c98d] transition">
+                    <input type="checkbox" class="admin-event-cb accent-[#cbb279] w-3.5 h-3.5 cursor-pointer" value="walima" checked />
+                    <span>Walima</span>
+                </label>
+            </div>
+
+            <button id="generate-link-btn" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#d4ba7a] to-[#b59753] text-[#1f190e] font-semibold text-[12px] tracking-wider uppercase shadow-md hover:brightness-105 transition cursor-pointer mb-4">
+                Generate Custom Link
+            </button>
+
+            <div id="generated-link-box" class="hidden space-y-2.5 pt-2 border-t border-[#cbb279]/20">
+                <label class="block text-[9.5px] tracking-[0.18em] uppercase text-[#a39478]">
+                    Short Shareable Link (/g/code)
+                </label>
+                <input
+                    type="text"
+                    id="generated-link-output"
+                    readonly
+                    class="w-full px-3 py-2 rounded-lg bg-[#12110f] border border-[#cbb279]/25 text-[#e6dccb] text-[11px] font-mono focus:outline-none"
+                />
+                <div class="flex gap-2">
+                    <button id="copy-guest-link-btn" class="flex-1 py-2 rounded-lg bg-[#2c2821] border border-[#cbb279]/40 text-[#f4ead7] text-[11px] font-medium hover:bg-[#3a352c] transition cursor-pointer">
+                        Copy Link
+                    </button>
+                    <button id="preview-guest-link-btn" class="flex-1 py-2 rounded-lg bg-[#f3ece1] text-[#2c241b] text-[11px] font-semibold hover:bg-white transition cursor-pointer">
+                        Preview Seal
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================
+         1. WAX SEAL ENVELOPE COVER SCREEN
+    ====================================================== -->
+    <section id="envelope-screen">
+        <!-- Geometric Envelope Flaps -->
+        <div class="envelope-flaps">
+            <div class="flap-left"></div>
+            <div class="flap-right"></div>
+            <div class="flap-bottom"></div>
+            <div class="flap-top"></div>
+        </div>
+
+        <!-- Top Header Text -->
+        <div class="relative z-10 text-center mt-24 px-6">
+            <p class="text-[10px] tracking-[0.26em] uppercase text-[#7c6c54] font-medium mb-3">
+                A LETTER, SEALED WITH LOVE
+            </p>
+            <h1 class="font-serif-luxury text-[34px] leading-tight text-[#3d3326] font-normal">
+                A beautiful beginning
+            </h1>
+        </div>
+
+        <!-- Center Interactive Wax Seal -->
+        <div class="relative z-10 flex flex-col items-center justify-center my-auto">
+            <button id="open-seal-btn" class="wax-seal-btn seal-pulse" aria-label="Break the seal to open invitation">
+                <div class="wax-seal-inner">
+                    <!-- Tiny Floral Crest Icon -->
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" class="mb-0.5 opacity-75">
+                        <path d="M12 3C13.5 6.5 16.5 9.5 20 11C16.5 12.5 13.5 15.5 12 19C10.5 15.5 7.5 12.5 4 11C7.5 9.5 10.5 6.5 12 3Z" stroke="#614b22" stroke-width="1.6"/>
+                    </svg>
+                    <span id="seal-monogram" class="font-serif-luxury text-[22px] tracking-[0.12em] text-[#4f3d1c] font-semibold">
+                        A &middot; Z
+                    </span>
+                </div>
+            </button>
+
+            <!-- Personalized Guest Addressee Calligraphy (Shown when guest name is in URL) -->
+            <div id="envelope-guest-wrapper" class="hidden mt-6 text-center px-6">
+                <p class="text-[8.5px] tracking-[0.28em] uppercase text-[#8c7853] font-medium mb-1">
+                    SPECIALLY PREPARED FOR
+                </p>
+                <p id="envelope-guest-name" class="font-serif-luxury italic text-[27px] leading-snug text-[#362c1e] font-medium border-b border-[#cbb279]/55 pb-1 px-4 inline-block">
+                    Mr. Ali
+                </p>
+            </div>
+        </div>
+
+        <!-- Bottom Prompt Text -->
+        <div class="relative z-10 text-center mb-16 px-6">
+            <p class="text-[10px] tracking-[0.28em] uppercase text-[#7c6c54] font-medium mb-2.5">
+                BREAK THE SEAL
+            </p>
+            <p class="font-serif-luxury text-[17px] text-[#4e4233]">
+                Your presence is part of our story.
+            </p>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         2. MAIN INVITATION STAGE (7 SLIDES)
+    ====================================================== -->
+    <main id="main-stage">
+        <!-- Decorative Background Arch -->
+        <div class="ornate-bg-arch"></div>
+
+        <!-- Hanging Crystal Chandelier (Persistent Top Element) -->
+        <div class="chandelier-wrapper pt-0">
+            <div class="chandelier-glow"></div>
+            <svg width="190" height="122" viewBox="0 0 200 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <radialGradient id="crystalGlow" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#FFF6D6" stop-opacity="1"/>
+                        <stop offset="55%" stop-color="#E6C27A" stop-opacity="0.85"/>
+                        <stop offset="100%" stop-color="#9C7A3C" stop-opacity="0"/>
+                    </radialGradient>
+                    <linearGradient id="goldMetal" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#F7E3B5"/>
+                        <stop offset="50%" stop-color="#C8A45D"/>
+                        <stop offset="100%" stop-color="#7D612B"/>
+                    </linearGradient>
+                </defs>
+                <!-- Chain -->
+                <line x1="100" y1="0" x2="100" y2="24" stroke="url(#goldMetal)" stroke-width="2"/>
+                <circle cx="100" cy="12" r="2.2" fill="#F7E3B5"/>
+                <!-- Top Crown -->
+                <path d="M84 26 Q100 18 116 26 L110 34 L90 34 Z" fill="url(#goldMetal)"/>
+                <!-- Upper Tier Crystals -->
+                <path d="M68 46 Q100 32 132 46" stroke="url(#goldMetal)" stroke-width="1.8" fill="none"/>
+                <!-- Main Wide Ring -->
+                <ellipse cx="100" cy="64" rx="54" ry="11" stroke="url(#goldMetal)" stroke-width="2.5" fill="rgba(230,194,122,0.08)"/>
+                <!-- Middle Tier Ring -->
+                <ellipse cx="100" cy="82" rx="36" ry="8" stroke="url(#goldMetal)" stroke-width="2" fill="rgba(230,194,122,0.08)"/>
+                <!-- Bottom Tier Ring -->
+                <ellipse cx="100" cy="96" rx="20" ry="5" stroke="url(#goldMetal)" stroke-width="1.8" fill="none"/>
+
+                <!-- Candle Bulbs & Warm Glows -->
+                <g class="twinkle-dot">
+                    <circle cx="54" cy="54" r="9" fill="url(#crystalGlow)"/>
+                    <circle cx="54" cy="54" r="2.5" fill="#FFFDF5"/>
+                </g>
+                <g class="twinkle-dot" style="animation-delay: 0.5s;">
+                    <circle cx="78" cy="48" r="10" fill="url(#crystalGlow)"/>
+                    <circle cx="78" cy="48" r="2.8" fill="#FFFDF5"/>
+                </g>
+                <g class="twinkle-dot" style="animation-delay: 1.1s;">
+                    <circle cx="100" cy="46" r="11" fill="url(#crystalGlow)"/>
+                    <circle cx="100" cy="46" r="3" fill="#FFFDF5"/>
+                </g>
+                <g class="twinkle-dot" style="animation-delay: 0.7s;">
+                    <circle cx="122" cy="48" r="10" fill="url(#crystalGlow)"/>
+                    <circle cx="122" cy="48" r="2.8" fill="#FFFDF5"/>
+                </g>
+                <g class="twinkle-dot" style="animation-delay: 1.4s;">
+                    <circle cx="146" cy="54" r="9" fill="url(#crystalGlow)"/>
+                    <circle cx="146" cy="54" r="2.5" fill="#FFFDF5"/>
+                </g>
+
+                <!-- Hanging Crystal Drops -->
+                <g fill="#F6E5BE" opacity="0.9">
+                    <polygon points="50,65 53,75 50,82 47,75"/>
+                    <polygon points="64,70 67,82 64,90 61,82"/>
+                    <polygon points="80,73 83,87 80,96 77,87"/>
+                    <polygon points="100,75 104,91 100,102 96,91"/>
+                    <polygon points="120,73 123,87 120,96 117,87"/>
+                    <polygon points="136,70 139,82 136,90 133,82"/>
+                    <polygon points="150,65 153,75 150,82 147,75"/>
+                    <!-- Bottom Finial Drop -->
+                    <polygon points="100,101 105,113 100,123 95,113" fill="#FFF4D4"/>
+                </g>
+            </svg>
+        </div>
+
+        <!-- Bottom Left & Right Floral Corner Bouquets -->
+        <div class="floral-corner-left">
+            <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 190 C30 140, 65 110, 120 95" stroke="#3c4c34" stroke-width="3" stroke-linecap="round"/>
+                <path d="M15 185 C20 130, 35 80, 65 45" stroke="#47593e" stroke-width="2.5" stroke-linecap="round"/>
+                <ellipse cx="58" cy="54" rx="12" ry="6" transform="rotate(-45 58 54)" fill="#4c5e42"/>
+                <ellipse cx="44" cy="76" rx="14" ry="7" transform="rotate(-30 44 76)" fill="#3b4b33"/>
+                <ellipse cx="75" cy="92" rx="14" ry="6" transform="rotate(-20 75 92)" fill="#566b4b"/>
+                <ellipse cx="108" cy="102" rx="15" ry="7" transform="rotate(-12 108 102)" fill="#44563b"/>
+                <ellipse cx="132" cy="138" rx="14" ry="6" transform="rotate(15 132 138)" fill="#3d4d35"/>
+                <ellipse cx="148" cy="162" rx="15" ry="7" transform="rotate(25 148 162)" fill="#526647"/>
+                <circle cx="48" cy="128" r="24" fill="#e6d7c1"/>
+                <circle cx="48" cy="128" r="17" fill="#f2e6d5"/>
+                <path d="M38 124 Q48 112 58 124 Q54 138 42 134 Z" fill="#dfd0b8"/>
+                <circle cx="48" cy="127" r="7" fill="#cbb799"/>
+                <circle cx="88" cy="136" r="21" fill="#dfb3b0"/>
+                <circle cx="88" cy="136" r="14" fill="#ecc7c4"/>
+                <circle cx="88" cy="136" r="6" fill="#c99390"/>
+                <circle cx="32" cy="168" r="25" fill="#ede3d3"/>
+                <circle cx="32" cy="168" r="17" fill="#faf4eb"/>
+                <circle cx="32" cy="168" r="7" fill="#d6c6ae"/>
+                <circle cx="76" cy="174" r="22" fill="#d9a8a4"/>
+                <circle cx="76" cy="174" r="15" fill="#e9c2bf"/>
+                <circle cx="76" cy="174" r="6" fill="#be8682"/>
+                <circle cx="116" cy="168" r="18" fill="#ebe0cf"/>
+                <circle cx="116" cy="168" r="11" fill="#f7f0e6"/>
+                <circle cx="95" cy="108" r="3" fill="#f7f2ea"/>
+                <circle cx="104" cy="114" r="2.5" fill="#f7f2ea"/>
+                <circle cx="65" cy="102" r="3" fill="#f7f2ea"/>
+                <circle cx="136" cy="152" r="3" fill="#f7f2ea"/>
+            </svg>
+        </div>
+        <div class="floral-corner-right">
+            <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 190 C30 140, 65 110, 120 95" stroke="#3c4c34" stroke-width="3" stroke-linecap="round"/>
+                <path d="M15 185 C20 130, 35 80, 65 45" stroke="#47593e" stroke-width="2.5" stroke-linecap="round"/>
+                <ellipse cx="58" cy="54" rx="12" ry="6" transform="rotate(-45 58 54)" fill="#4c5e42"/>
+                <ellipse cx="44" cy="76" rx="14" ry="7" transform="rotate(-30 44 76)" fill="#3b4b33"/>
+                <ellipse cx="75" cy="92" rx="14" ry="6" transform="rotate(-20 75 92)" fill="#566b4b"/>
+                <ellipse cx="108" cy="102" rx="15" ry="7" transform="rotate(-12 108 102)" fill="#44563b"/>
+                <ellipse cx="132" cy="138" rx="14" ry="6" transform="rotate(15 132 138)" fill="#3d4d35"/>
+                <ellipse cx="148" cy="162" rx="15" ry="7" transform="rotate(25 148 162)" fill="#526647"/>
+                <circle cx="48" cy="128" r="24" fill="#e6d7c1"/>
+                <circle cx="48" cy="128" r="17" fill="#f2e6d5"/>
+                <circle cx="48" cy="127" r="7" fill="#cbb799"/>
+                <circle cx="88" cy="136" r="21" fill="#dfb3b0"/>
+                <circle cx="88" cy="136" r="14" fill="#ecc7c4"/>
+                <circle cx="88" cy="136" r="6" fill="#c99390"/>
+                <circle cx="32" cy="168" r="25" fill="#ede3d3"/>
+                <circle cx="32" cy="168" r="17" fill="#faf4eb"/>
+                <circle cx="32" cy="168" r="7" fill="#d6c6ae"/>
+                <circle cx="76" cy="174" r="22" fill="#d9a8a4"/>
+                <circle cx="76" cy="174" r="15" fill="#e9c2bf"/>
+                <circle cx="76" cy="174" r="6" fill="#be8682"/>
+                <circle cx="116" cy="168" r="18" fill="#ebe0cf"/>
+                <circle cx="116" cy="168" r="11" fill="#f7f0e6"/>
+                <circle cx="95" cy="108" r="3" fill="#f7f2ea"/>
+                <circle cx="104" cy="114" r="2.5" fill="#f7f2ea"/>
+                <circle cx="65" cy="102" r="3" fill="#f7f2ea"/>
+            </svg>
+        </div>
+
+        <!-- =================================================
+             SLIDES VIEWPORT (01 / 07 THROUGH 07 / 07)
+        ================================================== -->
+        <div class="slides-viewport" id="slides-viewport">
+
+            <!-- SLIDE 01: COUPLE & INVITATION INTRO -->
+            <div class="slide active" data-slide="0">
+                <p class="font-serif-luxury italic text-[15px] text-[#cbb88b] mb-2.5">
+                    In the name of Allah, the Most Merciful
+                </p>
+                <p class="text-[8.5px] tracking-[0.22em] uppercase text-[#a39478] font-medium mb-4">
+                    THE FAMILIES OF MALIK &amp; SIDDIQUI
+                </p>
+                <p class="font-serif-luxury text-[15px] leading-relaxed text-[#e6dccb] max-w-[270px] mb-5">
+                    With hearts full of joy, invite you to celebrate the wedding of
+                </p>
+
+                <!-- Couple Names -->
+                <div class="my-2">
+                    <h2 id="bride-name" class="font-serif-luxury text-[48px] leading-none text-[#f4ead7] font-normal tracking-wide">
+                        Aiza
+                    </h2>
+                    <span class="font-serif-luxury italic text-[22px] text-[#cbb279] block my-1.5">&amp;</span>
+                    <h2 id="groom-name" class="font-serif-luxury text-[48px] leading-none text-[#f4ead7] font-normal tracking-wide">
+                        Zayan
+                    </h2>
+                </div>
+
+                <div class="w-36 h-[1px] bg-gradient-to-r from-transparent via-[#cbb279]/50 to-transparent my-4"></div>
+
+                <p class="font-serif-luxury italic text-[14.5px] text-[#dfd4c0] mb-6">
+                    Two hearts. One beautiful destiny.
+                </p>
+
+                <p class="font-serif-luxury italic text-[12.5px] text-[#b8a57a]">
+                    Until our forever begins
+                </p>
+            </div>
+
+            <!-- SLIDE 02: A LITTLE REVEAL (INTERACTIVE SCRATCH / TAP CARDS) -->
+            <div class="slide" data-slide="1">
+                <p class="text-[8.5px] tracking-[0.25em] uppercase text-[#b8a57a] mb-1.5">
+                    THE WEDDING CELEBRATION
+                </p>
+                <h2 class="font-serif-luxury text-[36px] text-[#f4ead7] font-normal leading-tight mb-2">
+                    A little reveal
+                </h2>
+                <p class="font-serif-luxury text-[13.5px] leading-snug text-[#d4c8b4] max-w-[265px] mb-4">
+                    Brush away the gold to discover our day. Tap or press Enter to reveal.
+                </p>
+
+                <!-- Card 1: Reveal the Date -->
+                <div class="reveal-card-container mb-3.5" id="reveal-box-1" tabindex="0" role="button" aria-label="Scratch or tap to reveal the wedding date">
+                    <div class="text-center px-4">
+                        <span id="reveal-date-text" class="font-serif-luxury text-[24px] text-[#2c241b] font-medium">
+                            14 February 2027
+                        </span>
+                    </div>
+                    <canvas class="scratch-canvas" id="scratch-canvas-1" data-label="Reveal the date"></canvas>
+                </div>
+
+                <!-- Card 2: Reveal the Venue -->
+                <div class="reveal-card-container mb-5" id="reveal-box-2" tabindex="0" role="button" aria-label="Scratch or tap to reveal the wedding venue">
+                    <div class="text-center px-4">
+                        <span id="reveal-venue-text" class="font-serif-luxury text-[24px] text-[#2c241b] font-medium">
+                            The Noor Courtyard
+                        </span>
+                    </div>
+                    <canvas class="scratch-canvas" id="scratch-canvas-2" data-label="Reveal the venue"></canvas>
+                </div>
+
+                <!-- Action Pills -->
+                <div class="flex items-center justify-center gap-3 mb-4">
+                    <button id="reveal-save-btn" class="pill-btn-dark" disabled onclick="saveToCalendar('Wedding Celebration — Aiza & Zayan', '2027-02-14', 'The Noor Courtyard, Lahore, Pakistan')">
+                        Save the date
+                    </button>
+                    <button id="reveal-map-btn" class="pill-btn-outline !bg-[#f3ece1] !text-[#2c241b]" onclick="openMap('The Noor Courtyard, Lahore, Pakistan')">
+                        View location
+                    </button>
+                </div>
+
+                <p class="font-serif-luxury italic text-[12px] text-[#b8a57a]">
+                    Celebration details revealed on tap.
+                </p>
+            </div>
+
+            <!-- SLIDE 03: MEHNDI -->
+            <div class="slide" data-slide="2" data-event="mehndi">
+                <div class="event-arch-card">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" class="mb-2.5">
+                        <path d="M12 3C13.5 7 16.5 9.5 20 11C16.5 12.5 13.5 15 12 19C10.5 15 7.5 12.5 4 11C7.5 9.5 10.5 7 12 3Z" fill="#b89852"/>
+                    </svg>
+                    <p class="text-[8.5px] tracking-[0.22em] uppercase text-[#8c7853] font-medium mb-2">
+                        AN EVENING OF COLOUR &amp; LAUGHTER
+                    </p>
+                    <h2 class="font-serif-luxury text-[38px] text-[#2c241b] font-normal leading-none mb-4">
+                        Mehndi
+                    </h2>
+                    <p class="font-serif-luxury text-[14.5px] leading-snug text-[#4d4132] max-w-[225px] mb-4">
+                        Come for the music, stay for the memories.
+                    </p>
+                    <div class="w-12 h-[1px] bg-[#cbb279]/60 mb-4"></div>
+                    <p class="font-serif-luxury text-[21px] text-[#2c241b] font-medium mb-1">
+                        13 February 2027
+                    </p>
+                    <p class="text-[10px] tracking-[0.14em] uppercase text-[#6e5e46] font-medium">
+                        6:30 PM
+                    </p>
+                    <p class="text-[9.5px] text-[#8c7a5e] mb-4">
+                        Asia/Karachi
+                    </p>
+                    <p class="font-serif-luxury text-[19px] text-[#2c241b] font-medium leading-tight">
+                        The Marigold Garden
+                    </p>
+                    <p class="text-[11px] text-[#6e5e46] mt-0.5 mb-5">
+                        Gulberg, Lahore, Pakistan
+                    </p>
+                    <div class="flex items-center justify-center gap-2.5">
+                        <button class="pill-btn-outline" onclick="saveToCalendar('Mehndi — Aiza & Zayan', '2027-02-13', 'The Marigold Garden, Gulberg, Lahore, Pakistan')">
+                            Save the date
+                        </button>
+                        <button class="pill-btn-outline" onclick="openMap('The Marigold Garden, Gulberg, Lahore, Pakistan')">
+                            View location
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 04: BARAT -->
+            <div class="slide" data-slide="3" data-event="barat">
+                <div class="event-arch-card">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" class="mb-2.5">
+                        <path d="M12 3C13.5 7 16.5 9.5 20 11C16.5 12.5 13.5 15 12 19C10.5 15 7.5 12.5 4 11C7.5 9.5 10.5 7 12 3Z" fill="#b89852"/>
+                    </svg>
+                    <p class="text-[8.5px] tracking-[0.22em] uppercase text-[#8c7853] font-medium mb-2">
+                        THE BEGINNING OF OUR FOREVER
+                    </p>
+                    <h2 class="font-serif-luxury text-[38px] text-[#2c241b] font-normal leading-none mb-4">
+                        Barat
+                    </h2>
+                    <p class="font-serif-luxury text-[14.5px] leading-snug text-[#4d4132] max-w-[235px] mb-4">
+                        Together with our families, we request the pleasure of your company.
+                    </p>
+                    <div class="w-12 h-[1px] bg-[#cbb279]/60 mb-4"></div>
+                    <p class="font-serif-luxury text-[21px] text-[#2c241b] font-medium mb-1">
+                        14 February 2027
+                    </p>
+                    <p class="text-[10px] tracking-[0.14em] uppercase text-[#6e5e46] font-medium">
+                        7:00 PM
+                    </p>
+                    <p class="text-[9.5px] text-[#8c7a5e] mb-4">
+                        Asia/Karachi
+                    </p>
+                    <p class="font-serif-luxury text-[19px] text-[#2c241b] font-medium leading-tight">
+                        The Noor Courtyard
+                    </p>
+                    <p class="text-[11px] text-[#6e5e46] mt-0.5 mb-5">
+                        Lahore, Pakistan
+                    </p>
+                    <div class="flex items-center justify-center gap-2.5">
+                        <button class="pill-btn-outline" onclick="saveToCalendar('Barat — Aiza & Zayan', '2027-02-14', 'The Noor Courtyard, Lahore, Pakistan')">
+                            Save the date
+                        </button>
+                        <button class="pill-btn-outline" onclick="openMap('The Noor Courtyard, Lahore, Pakistan')">
+                            View location
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 05: WALIMA -->
+            <div class="slide" data-slide="4" data-event="walima">
+                <div class="event-arch-card">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" class="mb-2.5">
+                        <path d="M12 3C13.5 7 16.5 9.5 20 11C16.5 12.5 13.5 15 12 19C10.5 15 7.5 12.5 4 11C7.5 9.5 10.5 7 12 3Z" fill="#b89852"/>
+                    </svg>
+                    <p class="text-[8.5px] tracking-[0.22em] uppercase text-[#8c7853] font-medium mb-2">
+                        A GATHERING OF LOVE &amp; GRATITUDE
+                    </p>
+                    <h2 class="font-serif-luxury text-[38px] text-[#2c241b] font-normal leading-none mb-4">
+                        Walima
+                    </h2>
+                    <p class="font-serif-luxury text-[14.5px] leading-snug text-[#4d4132] max-w-[235px] mb-4">
+                        Join us as we celebrate a new chapter with those we love.
+                    </p>
+                    <div class="w-12 h-[1px] bg-[#cbb279]/60 mb-4"></div>
+                    <p class="font-serif-luxury text-[21px] text-[#2c241b] font-medium mb-1">
+                        15 February 2027
+                    </p>
+                    <p class="text-[10px] tracking-[0.14em] uppercase text-[#6e5e46] font-medium">
+                        1:00 PM
+                    </p>
+                    <p class="text-[9.5px] text-[#8c7a5e] mb-4">
+                        Asia/Karachi
+                    </p>
+                    <p class="font-serif-luxury text-[19px] text-[#2c241b] font-medium leading-tight">
+                        The Pearl Pavilion
+                    </p>
+                    <p class="text-[11px] text-[#6e5e46] mt-0.5 mb-5">
+                        DHA, Lahore, Pakistan
+                    </p>
+                    <div class="flex items-center justify-center gap-2.5">
+                        <button class="pill-btn-outline" onclick="saveToCalendar('Walima — Aiza & Zayan', '2027-02-15', 'The Pearl Pavilion, DHA, Lahore, Pakistan')">
+                            Save the date
+                        </button>
+                        <button class="pill-btn-outline" onclick="openMap('The Pearl Pavilion, DHA, Lahore, Pakistan')">
+                            View location
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 06: WITH HONOUR -->
+            <div class="slide" data-slide="5">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" class="mb-3">
+                    <path d="M12 3C13.5 7 16.5 9.5 20 11C16.5 12.5 13.5 15 12 19C10.5 15 7.5 12.5 4 11C7.5 9.5 10.5 7 12 3Z" fill="#cbb279"/>
+                </svg>
+                <p class="text-[8.5px] tracking-[0.26em] uppercase text-[#b8a57a] font-medium mb-2.5">
+                    WITH LOVE &amp; BLESSINGS
+                </p>
+                <h2 class="font-serif-luxury text-[38px] text-[#f4ead7] font-normal leading-tight mb-5">
+                    With Honour
+                </h2>
+                <p class="font-serif-luxury text-[15px] leading-relaxed text-[#dfd4c0] max-w-[265px] mb-6">
+                    Celebrating with the people who taught us what love means
+                </p>
+                <div class="space-y-2 mb-6">
+                    <p class="font-serif-luxury text-[18px] text-[#f4ead7]">
+                        Mr. &amp; Mrs. Ahmed Malik
+                    </p>
+                    <p class="font-serif-luxury text-[18px] text-[#f4ead7]">
+                        Mr. &amp; Mrs. Hassan Siddiqui
+                    </p>
+                </div>
+                <div class="w-24 h-[1px] bg-[#cbb279]/40 mb-5"></div>
+                <p class="font-serif-luxury italic text-[13.5px] text-[#b8a57a]">
+                    And the loving blessings of our elders
+                </p>
+            </div>
+
+            <!-- SLIDE 07: CLOSING / REPLAY -->
+            <div class="slide" data-slide="6">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" class="mb-3">
+                    <path d="M12 3C13.5 7 16.5 9.5 20 11C16.5 12.5 13.5 15 12 19C10.5 15 7.5 12.5 4 11C7.5 9.5 10.5 7 12 3Z" fill="#cbb279"/>
+                </svg>
+                <p class="text-[8.5px] tracking-[0.26em] uppercase text-[#b8a57a] font-medium mb-2.5">
+                    UNTIL WE CELEBRATE TOGETHER
+                </p>
+                <h2 class="font-serif-luxury text-[38px] text-[#f4ead7] font-normal leading-tight mb-5">
+                    You make it<br>special.
+                </h2>
+                <p class="font-serif-luxury text-[14.5px] leading-relaxed text-[#dfd4c0] max-w-[275px] mb-6">
+                    Your presence, prayers and love are the most precious gifts we could ask for. We cannot wait to share these moments with you.
+                </p>
+                <p class="font-serif-luxury italic text-[17px] text-[#cbb279] mb-6">
+                    Aiza &amp; Zayan
+                </p>
+                <button id="replay-envelope-btn" class="px-6 py-2.5 rounded-full bg-[#f3ece1] text-[#2c241b] text-[11.5px] font-medium tracking-wide shadow-lg hover:bg-white transition cursor-pointer">
+                    Open our letter again
+                </button>
+            </div>
+
+        </div>
+
+        <!-- =================================================
+             BOTTOM NAVIGATION FOOTER
+        ================================================== -->
+        <footer class="bottom-nav-bar">
+            <button id="prev-slide-btn" class="flex items-center gap-1 text-[11.5px] font-medium text-[#5c4e3c] hover:text-[#2c241b] disabled:opacity-35 transition cursor-pointer px-2 py-1">
+                <span>&lsaquo;</span>
+                <span>Back</span>
+            </button>
+
+            <div class="flex flex-col items-center justify-center">
+                <!-- Pagination Dots -->
+                <div class="flex items-center gap-1.5 mb-1" id="pagination-dots">
+                    <span class="nav-dot active" data-index="0"></span>
+                    <span class="nav-dot" data-index="1"></span>
+                    <span class="nav-dot" data-index="2"></span>
+                    <span class="nav-dot" data-index="3"></span>
+                    <span class="nav-dot" data-index="4"></span>
+                    <span class="nav-dot" data-index="5"></span>
+                    <span class="nav-dot" data-index="6"></span>
+                </div>
+                <!-- Slide Counter -->
+                <span id="slide-counter" class="text-[9.5px] tracking-[0.22em] text-[#7c6c54] font-medium">
+                    01 / 07
+                </span>
+            </div>
+
+            <button id="next-slide-btn" class="flex items-center gap-1 text-[11.5px] font-medium text-[#5c4e3c] hover:text-[#2c241b] disabled:opacity-35 transition cursor-pointer px-2 py-1">
+                <span>Next</span>
+                <span>&rsaquo;</span>
+            </button>
+        </footer>
+    </main>
+</div>
+
+<script>
+    /* =====================================================================
+       EASY CUSTOMIZATION CONFIG (Edit names, dates & venues right here!)
+    ===================================================================== */
+    const WEDDING_CONFIG = {
+        monogram: "A · Z",
+        brideName: "Aiza",
+        groomName: "Zayan",
+        revealDate: "14 February 2027",
+        revealVenue: "The Noor Courtyard"
+    };
+
+    // Optional named short slugs (e.g. your-wedding.vercel.app/g/ali)
+    const GUEST_DIRECTORY = {
+        "ali": { name: "Mr. Ali", events: ["mehndi", "barat", "walima"] },
+        "walima": { name: "", events: ["walima"] },
+        "barat": { name: "", events: ["barat"] }
+    };
+
+    // Apply initial config values safely
+    const setElText = (id, text) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = text;
+    };
+    setElText('seal-monogram', WEDDING_CONFIG.monogram);
+    setElText('bride-name', WEDDING_CONFIG.brideName);
+    setElText('groom-name', WEDDING_CONFIG.groomName);
+    setElText('reveal-date-text', WEDDING_CONFIG.revealDate);
+    setElText('reveal-venue-text', WEDDING_CONFIG.revealVenue);
+
+    /* =====================================================================
+       0. GUEST PERSONALIZATION & ADMIN LINK GENERATOR (#admin / @admin)
+    ===================================================================== */
+    const adminModal = document.getElementById('admin-modal');
+    const closeAdminBtn = document.getElementById('close-admin-btn');
+    const adminGuestInput = document.getElementById('admin-guest-input');
+    const adminEventCheckboxes = document.querySelectorAll('.admin-event-cb');
+    const generateLinkBtn = document.getElementById('generate-link-btn');
+    const generatedLinkBox = document.getElementById('generated-link-box');
+    const generatedLinkOutput = document.getElementById('generated-link-output');
+    const copyGuestLinkBtn = document.getElementById('copy-guest-link-btn');
+    const previewGuestLinkBtn = document.getElementById('preview-guest-link-btn');
+
+    const envelopeGuestWrapper = document.getElementById('envelope-guest-wrapper');
+    const envelopeGuestName = document.getElementById('envelope-guest-name');
+
+    // Track active slides dynamically based on selected events
+    let activeSlides = Array.from(document.querySelectorAll('.slide'));
+
+    function applyGuestName(name) {
+        const cleanName = (name || '').trim();
+        if (cleanName) {
+            envelopeGuestName.textContent = cleanName;
+            envelopeGuestWrapper.classList.remove('hidden');
+        } else {
+            envelopeGuestWrapper.classList.add('hidden');
+        }
+    }
+
+    function applyEventFilter(eventsParam) {
+        const allSlides = Array.from(document.querySelectorAll('.slide'));
+        const dotsContainer = document.getElementById('pagination-dots');
+
+        // Determine allowed events (default to all if not specified)
+        const allowedEvents = eventsParam
+            ? eventsParam.toLowerCase().split(',').map(e => e.trim()).filter(Boolean)
+            : ['mehndi', 'barat', 'walima'];
+
+        activeSlides = [];
+        allSlides.forEach(slide => {
+            const eventKey = slide.getAttribute('data-event');
+            if (!eventKey || allowedEvents.includes(eventKey)) {
+                slide.style.display = '';
+                activeSlides.push(slide);
+            } else {
+                slide.style.display = 'none';
+                slide.classList.remove('active');
+            }
+        });
+
+        // Rebuild pagination dots to match active slide count
+        dotsContainer.innerHTML = '';
+        activeSlides.forEach((_, idx) => {
+            const dot = document.createElement('span');
+            dot.className = 'nav-dot' + (idx === 0 ? ' active' : '');
+            dot.setAttribute('data-index', idx);
+            dot.addEventListener('click', () => goToSlide(idx));
+            dotsContainer.appendChild(dot);
+        });
+
+        // Sync checkboxes in Admin Panel
+        adminEventCheckboxes.forEach(cb => {
+            cb.checked = allowedEvents.includes(cb.value);
+        });
+    }
+
+    function getSelectedEvents() {
+        return Array.from(adminEventCheckboxes)
+            .filter(cb => cb.checked)
+            .map(cb => cb.value);
+    }
+
+    // Encode event bitmask (1=mehndi, 2=barat, 4=walima) + optional UTF-8 base64url guest name into /g/<code>
+    function encodeShortCode(guestName, selectedEvents) {
+        let mask = 0;
+        if (selectedEvents.includes('mehndi')) mask |= 1;
+        if (selectedEvents.includes('barat')) mask |= 2;
+        if (selectedEvents.includes('walima')) mask |= 4;
+        if (mask === 0) mask = 7;
+
+        const cleanName = (guestName || '').trim();
+        if (!cleanName) {
+            // Event-only ultra-short 4-char code (e.g. e7a2, e4f1)
+            const randSuffix = Math.random().toString(36).substring(2, 4);
+            return `e${mask}${randSuffix}`;
+        }
+
+        const bytes = new TextEncoder().encode(cleanName);
+        let bin = '';
+        bytes.forEach(b => { bin += String.fromCharCode(b); });
+        const b64url = btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        return `g${mask}${b64url}`;
+    }
+
+    // Decode /g/<code> back into { name, events }
+    function decodeShortCode(code) {
+        if (!code) return null;
+        const lower = code.toLowerCase();
+
+        // 1. Check custom named slugs first
+        if (GUEST_DIRECTORY[lower]) {
+            return GUEST_DIRECTORY[lower];
+        }
+
+        // 2. Decode compact generated code (e<mask><rand> or g<mask><b64url>)
+        const prefix = lower.charAt(0);
+        const mask = parseInt(code.charAt(1), 10);
+        if ((prefix === 'e' || prefix === 'g') && !isNaN(mask) && mask >= 1 && mask <= 7) {
+            const events = [];
+            if (mask & 1) events.push('mehndi');
+            if (mask & 2) events.push('barat');
+            if (mask & 4) events.push('walima');
+
+            let name = '';
+            if (prefix === 'g' && code.length > 2) {
+                try {
+                    let b64 = code.slice(2).replace(/-/g, '+').replace(/_/g, '/');
+                    while (b64.length % 4) b64 += '=';
+                    const bin = atob(b64);
+                    const bytes = new Uint8Array(bin.length);
+                    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+                    name = new TextDecoder().decode(bytes);
+                } catch (err) {
+                    name = '';
+                }
+            }
+            return { name, events };
+        }
+        return null;
+    }
+
+    function checkUrlState() {
+        const fullUrl = decodeURIComponent(window.location.href);
+        const hash = decodeURIComponent(window.location.hash || '');
+        const searchParams = new URLSearchParams(window.location.search);
+        const pathMatch = window.location.pathname.match(/\/g\/([^\/?#]+)/i);
+
+        // Open Admin Panel if URL contains #admin or @admin
+        if (hash.toLowerCase() === '#admin' || fullUrl.toLowerCase().includes('@admin') || searchParams.has('admin')) {
+            adminModal.classList.add('open');
+        }
+
+        // 1. Check short path /g/<code> first
+        if (pathMatch && pathMatch[1]) {
+            const decoded = decodeShortCode(decodeURIComponent(pathMatch[1]));
+            if (decoded) {
+                applyGuestName(decoded.name);
+                applyEventFilter(decoded.events.join(','));
+                return;
+            }
+        }
+
+        // 2. Fallback to query params (?guest=...&events=...)
+        let guestParam = searchParams.get('guest') || searchParams.get('to');
+        if (!guestParam && hash.toLowerCase().startsWith('#guest=')) {
+            guestParam = hash.slice(7);
+        }
+        applyGuestName(guestParam);
+
+        const eventsParam = searchParams.get('events');
+        applyEventFilter(eventsParam);
+    }
+
+    // Build clean /g/<code> shareable URL
+    function buildGuestUrl(guestName, selectedEvents) {
+        const url = new URL(window.location.origin);
+        const code = encodeShortCode(guestName, selectedEvents);
+        url.pathname = `/g/${code}`;
+        return url.toString();
+    }
+
+    generateLinkBtn.addEventListener('click', () => {
+        const selectedEvents = getSelectedEvents();
+        if (selectedEvents.length === 0) {
+            showToast('Please select at least one event');
+            return;
+        }
+        const guestName = adminGuestInput.value.trim();
+        const customUrl = buildGuestUrl(guestName, selectedEvents);
+        generatedLinkOutput.value = customUrl;
+        generatedLinkBox.classList.remove('hidden');
+
+        const eventLabel = selectedEvents.map(e => e.charAt(0).toUpperCase() + e.slice(1)).join(', ');
+        showToast(guestName ? `Link created for ${guestName} (${eventLabel})` : `Link created for ${eventLabel}`);
+    });
+
+    copyGuestLinkBtn.addEventListener('click', () => {
+        generatedLinkOutput.select();
+        generatedLinkOutput.setSelectionRange(0, 99999);
+        document.execCommand('copy');
+        showToast('Custom link copied to clipboard!');
+    });
+
+    previewGuestLinkBtn.addEventListener('click', () => {
+        const selectedEvents = getSelectedEvents();
+        if (selectedEvents.length === 0) {
+            showToast('Please select at least one event');
+            return;
+        }
+        const guestName = adminGuestInput.value.trim();
+        const customUrl = buildGuestUrl(guestName, selectedEvents);
+
+        applyGuestName(guestName);
+        applyEventFilter(selectedEvents.join(','));
+        goToSlide(0);
+
+        try {
+            window.history.replaceState({}, '', customUrl);
+        } catch (err) {
+            // Ignore history push restriction in local file previews
+        }
+        adminModal.classList.remove('open');
+    });
+
+    closeAdminBtn.addEventListener('click', () => {
+        adminModal.classList.remove('open');
+        if (window.location.hash.toLowerCase() === '#admin') {
+            try {
+                window.history.replaceState({}, '', window.location.pathname + window.location.search);
+            } catch (err) {}
+        }
+    });
+
+    window.addEventListener('hashchange', checkUrlState);
+    checkUrlState();
+
+    /* =====================================================================
+       1. WAX SEAL ENVELOPE OPENING & REPLAY LOGIC
+    ===================================================================== */
+    const envelopeScreen = document.getElementById('envelope-screen');
+    const openSealBtn = document.getElementById('open-seal-btn');
+    const mainStage = document.getElementById('main-stage');
+    const replayEnvelopeBtn = document.getElementById('replay-envelope-btn');
+
+    openSealBtn.addEventListener('click', () => {
+        envelopeScreen.classList.add('breaking');
+        setTimeout(() => {
+            envelopeScreen.classList.add('opened');
+            mainStage.classList.add('visible');
+        }, 420);
+    });
+
+    replayEnvelopeBtn.addEventListener('click', () => {
+        envelopeScreen.classList.remove('opened', 'breaking');
+        mainStage.classList.remove('visible');
+        setTimeout(() => {
+            goToSlide(0);
+        }, 600);
+    });
+
+    /* =====================================================================
+       2. SLIDER NAVIGATION LOGIC (Buttons, Dots, Keyboard & Touch/Mouse Slide)
+    ===================================================================== */
+    const prevBtn = document.getElementById('prev-slide-btn');
+    const nextBtn = document.getElementById('next-slide-btn');
+    const slideCounter = document.getElementById('slide-counter');
+    let currentSlide = 0;
+
+    function goToSlide(index) {
+        const totalActive = activeSlides.length;
+        if (index < 0 || index >= totalActive) return;
+        currentSlide = index;
+
+        activeSlides.forEach((slide, i) => {
+            slide.classList.toggle('active', i === currentSlide);
+        });
+
+        const currentDots = document.querySelectorAll('#pagination-dots .nav-dot');
+        currentDots.forEach((dot, i) => {
+            dot.classList.toggle('active', i === currentSlide);
+        });
+
+        const padCur = String(currentSlide + 1).padStart(2, '0');
+        const padTot = String(totalActive).padStart(2, '0');
+        slideCounter.textContent = `${padCur} / ${padTot}`;
+        prevBtn.disabled = currentSlide === 0;
+        nextBtn.disabled = currentSlide === totalActive - 1;
+
+        if (currentSlide === 1) {
+            initScratchCards();
+        }
+    }
+
+    prevBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
+    nextBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
+
+    // Touch & Mouse Drag/Slide Gesture Navigation
+    const slidesViewport = document.getElementById('slides-viewport');
+    let pointerStartX = 0;
+    let pointerStartY = 0;
+    let isDraggingSlide = false;
+
+    const handleDragStart = (clientX, clientY, target) => {
+        if (target.closest('.reveal-card-container')) return;
+        pointerStartX = clientX;
+        pointerStartY = clientY;
+        isDraggingSlide = true;
+    };
+
+    const handleDragEnd = (clientX, clientY) => {
+        if (!isDraggingSlide) return;
+        isDraggingSlide = false;
+        const deltaX = clientX - pointerStartX;
+        const deltaY = clientY - pointerStartY;
+
+        if (Math.abs(deltaX) > 45 && Math.abs(deltaX) > Math.abs(deltaY)) {
+            if (deltaX < 0) {
+                goToSlide(currentSlide + 1);
+            } else {
+                goToSlide(currentSlide - 1);
+            }
+        }
+    };
+
+    slidesViewport.addEventListener('touchstart', (e) => {
+        handleDragStart(e.changedTouches[0].screenX, e.changedTouches[0].screenY, e.target);
+    }, { passive: true });
+
+    slidesViewport.addEventListener('touchend', (e) => {
+        handleDragEnd(e.changedTouches[0].screenX, e.changedTouches[0].screenY);
+    }, { passive: true });
+
+    slidesViewport.addEventListener('mousedown', (e) => {
+        handleDragStart(e.clientX, e.clientY, e.target);
+    });
+
+    window.addEventListener('mouseup', (e) => {
+        handleDragEnd(e.clientX, e.clientY);
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (!envelopeScreen.classList.contains('opened')) return;
+        if (e.key === 'ArrowRight') goToSlide(currentSlide + 1);
+        if (e.key === 'ArrowLeft') goToSlide(currentSlide - 1);
+    });
+
+    goToSlide(0);
+
+    /* =====================================================================
+       3. INTERACTIVE GOLD SCRATCH & TAP REVEAL CARDS (SLIDE 2)
+    ===================================================================== */
+    let scratchInitialized = false;
+    let revealedCount = 0;
+
+    function initScratchCards() {
+        if (scratchInitialized) return;
+        scratchInitialized = true;
+
+        setupScratchCanvas('scratch-canvas-1', 'reveal-box-1');
+        setupScratchCanvas('scratch-canvas-2', 'reveal-box-2');
+    }
+
+    function setupScratchCanvas(canvasId, containerId) {
+        const canvas = document.getElementById(canvasId);
+        const container = document.getElementById(containerId);
+        const ctx = canvas.getContext('2d');
+        const label = canvas.getAttribute('data-label');
+
+        const rect = container.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        ctx.scale(dpr, dpr);
+
+        const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
+        grad.addColorStop(0, '#b59753');
+        grad.addColorStop(0.35, '#dfca92');
+        grad.addColorStop(0.65, '#c7ab68');
+        grad.addColorStop(1, '#9e803f');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, rect.width, rect.height);
+
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(rect.width * 0.55, 0);
+        ctx.lineTo(rect.width * 0.3, rect.height);
+        ctx.lineTo(0, rect.height);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#3d2f14';
+        ctx.font = '500 12px "Montserrat", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(label, rect.width / 2, rect.height / 2 - 4);
+
+        ctx.save();
+        ctx.translate(rect.width / 2, rect.height / 2 + 14);
+        ctx.rotate(Math.PI / 4);
+        ctx.fillStyle = '#fcf6e8';
+        ctx.fillRect(-4, -4, 8, 8);
+        ctx.restore();
+
+        let isDrawing = false;
+        let isDone = false;
+        let moveDistance = 0;
+
+        function completeReveal() {
+            if (isDone) return;
+            isDone = true;
+            canvas.classList.add('revealed');
+            revealedCount++;
+
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 45,
+                    spread: 65,
+                    origin: { y: 0.45 },
+                    colors: ['#e2c98d', '#cbb279', '#ffffff', '#f5e6c4']
+                });
+            }
+
+            if (revealedCount >= 1) {
+                document.getElementById('reveal-save-btn').disabled = false;
+            }
+        }
+
+        function scratchAt(clientX, clientY) {
+            if (isDone) return;
+            const bounds = canvas.getBoundingClientRect();
+            const x = clientX - bounds.left;
+            const y = clientY - bounds.top;
+
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.beginPath();
+            ctx.arc(x, y, 24, 0, Math.PI * 2);
+            ctx.fill();
+
+            moveDistance += 1;
+            if (moveDistance > 16) {
+                completeReveal();
+            }
+        }
+
+        canvas.addEventListener('mousedown', (e) => {
+            isDrawing = true;
+            moveDistance = 0;
+            scratchAt(e.clientX, e.clientY);
+        });
+        window.addEventListener('mousemove', (e) => {
+            if (isDrawing) scratchAt(e.clientX, e.clientY);
+        });
+        window.addEventListener('mouseup', () => {
+            if (isDrawing && moveDistance < 6) {
+                completeReveal();
+            }
+            isDrawing = false;
+        });
+
+        canvas.addEventListener('touchstart', (e) => {
+            isDrawing = true;
+            moveDistance = 0;
+            const touch = e.touches[0];
+            scratchAt(touch.clientX, touch.clientY);
+        }, { passive: true });
+
+        canvas.addEventListener('touchmove', (e) => {
+            if (!isDrawing) return;
+            const touch = e.touches[0];
+            scratchAt(touch.clientX, touch.clientY);
+        }, { passive: true });
+
+        canvas.addEventListener('touchend', () => {
+            if (isDrawing && moveDistance < 6) {
+                completeReveal();
+            }
+            isDrawing = false;
+        });
+
+        container.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                completeReveal();
+            }
+        });
+    }
+
+    /* =====================================================================
+       4. CALENDAR & LOCATION ACTIONS
+    ===================================================================== */
+    function showToast(message) {
+        const toast = document.getElementById('toast-msg');
+        toast.textContent = message;
+        toast.classList.add('show');
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, 2800);
+    }
+
+    function saveToCalendar(title, dateStr, location) {
+        const cleanDate = dateStr.replace(/-/g, '');
+        const icsContent = [
+            'BEGIN:VCALENDAR',
+            'VERSION:2.0',
+            'PRODID:-//Aiza & Zayan Wedding//EN',
+            'BEGIN:VEVENT',
+            `SUMMARY:${title}`,
+            `DTSTART;VALUE=DATE:${cleanDate}`,
+            `DTEND;VALUE=DATE:${cleanDate}`,
+            `LOCATION:${location}`,
+            'DESCRIPTION:We look forward to celebrating with you!',
+            'END:VEVENT',
+            'END:VCALENDAR'
+        ].join('\r\n');
+
+        const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.setAttribute('download', `${title.replace(/[^a-z0-9]/gi, '_')}.ics`);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+
+        showToast(`Saved "${title}" to your calendar`);
+    }
+
+    function openMap(query) {
+        const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+        window.open(mapsUrl, '_blank', 'noopener,noreferrer');
+    }
+</script>
+</body>
+</html>

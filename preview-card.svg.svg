@@ -1,0 +1,55 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#26231e"/>
+      <stop offset="60%" stop-color="#171614"/>
+      <stop offset="100%" stop-color="#0f0e0c"/>
+    </radialGradient>
+    <radialGradient id="sealGrad" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#f5e4b8"/>
+      <stop offset="45%" stop-color="#d4ba7a"/>
+      <stop offset="85%" stop-color="#b0914c"/>
+      <stop offset="100%" stop-color="#8c6f32"/>
+    </radialGradient>
+    <linearGradient id="goldLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#cbb279" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#cbb279" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#cbb279" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Luxury Dark Velvet Background -->
+  <rect width="1200" height="630" fill="url(#bgGrad)"/>
+
+  <!-- Outer & Inner Gold Arch Border Frame -->
+  <rect x="36" y="36" width="1128" height="558" rx="24" stroke="#cbb279" stroke-opacity="0.32" stroke-width="1.5"/>
+  <rect x="48" y="48" width="1104" height="534" rx="18" stroke="#cbb279" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="6 6"/>
+
+  <!-- Top Crest -->
+  <path d="M600 92 C606 106 618 116 632 122 C618 128 606 138 600 152 C594 138 582 128 568 122 C582 116 594 106 600 92 Z" fill="#cbb279" opacity="0.85"/>
+
+  <!-- Subtitle -->
+  <text x="600" y="192" text-anchor="middle" fill="#b8a57a" font-family="sans-serif" font-size="16" font-weight="500" letter-spacing="6">
+    A LETTER, SEALED WITH LOVE
+  </text>
+
+  <!-- Couple Names -->
+  <text x="600" y="286" text-anchor="middle" fill="#f4ead7" font-family="Georgia, 'Times New Roman', serif" font-size="82" letter-spacing="3">
+    Aiza &amp; Zayan
+  </text>
+
+  <!-- Decorative Divider -->
+  <rect x="380" y="322" width="440" height="1.5" fill="url(#goldLine)"/>
+
+  <!-- Gold Wax Seal Emblem -->
+  <circle cx="600" cy="415" r="56" fill="url(#sealGrad)"/>
+  <circle cx="600" cy="415" r="45" stroke="#614b22" stroke-opacity="0.45" stroke-width="1.5"/>
+  <text x="600" y="424" text-anchor="middle" fill="#4a3816" font-family="Georgia, serif" font-size="26" font-weight="bold" letter-spacing="3">
+    A · Z
+  </text>
+
+  <!-- Bottom Invitation Prompt -->
+  <text x="600" y="525" text-anchor="middle" fill="#dfd4c0" font-family="Georgia, serif" font-style="italic" font-size="24" letter-spacing="1">
+    Tap to break the seal &amp; view your invitation
+  </text>
+</svg>
